@@ -114,3 +114,13 @@ Optional stretch ideas, such as Windows event log support, IP geolocation, and l
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Bonus tool: AI attack agent hunter
+
+`agent_hunter.py` reads a web server access log and flags visits from 12 known AI attack agent frameworks (ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI, CLPZ). It checks each request's user agent for the tool names.
+
+Run it with: `python3 agent_hunter.py samples/access.log`
+
+It prints one alert per matching request, then hits per tool, hits per IP, and a total.
+
+The tool names come from Daily Dark Web's free, MIT-licensed [Agentic Defense Pack](https://huggingface.co/DailyDarkWeb/agentic-defense-pack). A match is a clue, not proof: an attacker can change their user agent, and a harmless tool might share a name.
