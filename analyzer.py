@@ -48,3 +48,24 @@ with open("samples/auth.log") as f:
             elif seen_fails.get(ip, 0) >= 3:
                 time = line[:15]
                 print("CRITICAL:", ip, "got in as", user, "at", time, "after", seen_fails[ip], "failures")
+
+import csv
+import json
+
+with open("report.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(["ip", "failures", "alert"])
+    for ip, count in failures.items():
+        writer.writerow([ip, count, count >= 5])
+
+report = {
+    "failures_per_ip": failures,
+    "failures_per_user": users,
+    "brute_force_ips": [ip for ip, count in failures.items() if count >= 5],
+}
+
+with open("report.json", "w") as f:
+    json.dump(report, f, indent=2)
+
+print()
+print("Saved report.csv and report.json")
