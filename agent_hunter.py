@@ -20,6 +20,16 @@ MARKERS = {
 LINE = r'^(\S+) .*?\[(.*?)\] "(.*?)" (\d+) .*"(.*?)"$'
 
 
+BANNER = r"""
+     /\
+    /  \     BLACK DIAMEN AGENT HUNTER
+   /    \    Catching AI attack agents in your logs
+   \    /
+    \  /
+     \/
+"""
+
+
 def find_tool(agent):
     for tool, names in MARKERS.items():
         if any(name in agent.lower() for name in names):
@@ -42,14 +52,15 @@ def hunt(path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Flag AI attack agent visits in a web server access log.")
+    parser = argparse.ArgumentParser(description="Black Diamen Agent Hunter: catch AI attack agents in a web server access log.")
     parser.add_argument("logfile", help="path to the access.log file")
     args = parser.parse_args()
 
+    print(BANNER)
     hits = hunt(args.logfile)
 
     for h in hits:
-        print("ALERT:", h["tool"], "| ip:", h["ip"], "| time:", h["time"], "|", h["request"], "| status:", h["status"])
+        print("INTRUDER DETECTED |", h["tool"], "| ip:", h["ip"], "| time:", h["time"], "|", h["request"], "| status:", h["status"])
 
     per_tool = {}
     per_ip = {}
@@ -68,7 +79,7 @@ def main():
         print(ip, "|", count)
 
     print()
-    print("Total:", len(hits), "AI agent requests found")
+    print("Total:", len(hits), "AI agent intrusions caught")
 
 
 if __name__ == "__main__":
